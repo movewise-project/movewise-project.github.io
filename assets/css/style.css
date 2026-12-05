@@ -1327,7 +1327,7 @@ h1, h2, h3, h4 {
 /* Documents & Deliverables Section */
 .docs-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 1.5rem;
 }
 
@@ -1631,6 +1631,27 @@ h1, h2, h3, h4 {
   }
 }
 
+@media (max-width: 1024px) {
+  /* deliverables route turns vertical */
+  .docs-route { padding-top: 0; padding-left: 1.75rem; }
+  .route-seg {
+    top: 1.5rem;
+    bottom: -3rem;     /* card gap (1.5rem) + next node offset (1.5rem) */
+    left: calc(-1.75rem + 0.4rem);
+    right: auto;
+    width: 2px;
+    height: auto;
+    margin: 0;
+  }
+  .doc-card.is-progress .route-seg {
+    background: repeating-linear-gradient(180deg, var(--rule-strong) 0 6px, transparent 6px 12px);
+  }
+  .route-node { top: 1.5rem; left: -1.75rem; margin: 0 0 0 calc(0.4rem - 6px); translate: 0 -6px; }
+  .docs-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 768px) {
 
   /* simulator: result sits between the picker and the slider,
@@ -1649,22 +1670,6 @@ h1, h2, h3, h4 {
   .sim-stat-box { padding: 0.6rem 0.4rem; }
   .sim-stat-val { font-size: 0.95rem; white-space: nowrap; }
 
-
-  /* deliverables route turns vertical */
-  .docs-route { padding-top: 0; padding-left: 1.75rem; }
-  .route-seg {
-    top: 1.5rem;
-    bottom: -3rem;     /* card gap (1.5rem) + next node offset (1.5rem) */
-    left: calc(-1.75rem + 0.4rem);
-    right: auto;
-    width: 2px;
-    height: auto;
-    margin: 0;
-  }
-  .doc-card.is-progress .route-seg {
-    background: repeating-linear-gradient(180deg, var(--rule-strong) 0 6px, transparent 6px 12px);
-  }
-  .route-node { top: 1.5rem; left: -1.75rem; margin: 0 0 0 calc(0.4rem - 6px); translate: 0 -6px; }
 
   /* comparison: one card per competitor, Movewise difference first */
   .comparison-wrap { overflow: visible; background: none; border: none; box-shadow: none; }
@@ -1712,9 +1717,6 @@ h1, h2, h3, h4 {
   .problem-solution-grid,
   .sim-grid,
   .footer-top {
-    grid-template-columns: 1fr;
-  }
-  .docs-grid {
     grid-template-columns: 1fr;
   }
   .team-grid {
