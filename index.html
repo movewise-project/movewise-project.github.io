@@ -6,7 +6,7 @@
   <title>Movewise | Home-to-Home Moving and Verified Interior Design</title>
   
   <!-- SEO Meta Tags -->
-  <meta name="description" content="Movewise plans a home-to-home move and the new home's layout as one verified route for every item. LiDAR scanning works today as a prototype; passage checks and truck loading order are planned. Bilkent University CS491 Senior Design Project.">
+  <meta name="description" content="Movewise plans a home-to-home move and the new home's layout as one verified route for every item. Room scanning works today as a prototype, with early passage and layout checks; truck loading order is planned. Bilkent University CS491 Senior Design Project.">
   <meta name="keywords" content="Movewise, Bilkent CS491, LiDAR room scanning, motion planning, interior design, piano movers problem, smart moving, truck loading">
   <meta name="author" content="Movewise Team - Bilkent University">
   
@@ -24,7 +24,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="assets/css/style.css?v=22">
+  <link rel="stylesheet" href="assets/css/style.css?v=23">
 
   <!-- Flag JS early so intro/reveal states apply before first paint; safety net if scripts fail -->
   <script>
@@ -90,7 +90,7 @@
             Home-to-Home Moving &amp; Verified Interior Design
           </h1>
           <p class="hero-subtitle intro" style="--d: 0.55s;" data-i18n="hero_subtitle">
-            A step-by-step, verified journey for every item, from the old door to the new room. LiDAR scanning works today as a prototype; passage checks and truck loading order are the next stages of the same plan.
+            A step-by-step, verified journey for every item, from the old door to the new room. Room scanning works today as a prototype, with early versions of the door and corridor checks and the room layout; truck loading order comes next.
           </p>
           <div class="hero-cta intro" style="--d: 0.7s;">
             <a href="#pipeline" class="btn btn-primary" id="hero-explore-btn">
@@ -159,12 +159,12 @@
             <ul class="contrast-list">
               <li class="contrast-item">
                 <svg class="icon contrast-bullet" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                <span data-i18n="sol_1">Will check each item step by step: from its current room, down the stairs, into the truck and into its place in the new home.</span>
+                <span data-i18n="sol_1">Checks each item against every door and corridor turn on its way out of the old home and into the new one. Stairs and the truck come next.</span>
               </li>
               <li class="contrast-item">
                 <svg class="icon contrast-bullet" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                 <span data-i18n="sol_2">
-              Will build on iPhone LiDAR scanning, which works today as a prototype, adding uncertainty estimation and motion planning.
+              Builds on phone scanning, which works today as a prototype, and widens the safety margin when a measurement is less certain. Full motion planning comes next.
             </span>
               </li>
               <li class="contrast-item">
@@ -173,7 +173,7 @@
               </li>
               <li class="contrast-item">
                 <svg class="icon contrast-bullet" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                <span data-i18n="sol_4">Will guide the interior layout around clearances, fixed utilities and catalog dimensions.</span>
+                <span data-i18n="sol_4">Flags overlaps, blocked doors and tight walkways as you place items in the new home. Fixed utilities and catalog dimensions come next.</span>
               </li>
             </ul>
           </div>
@@ -187,7 +187,7 @@
         <div class="section-head">
           <h2 class="section-title" data-i18n="pipe_title">The 4-Stage Move &amp; Design Pipeline</h2>
           <p class="section-desc" data-i18n="pipe_desc">
-            From the mobile LiDAR scanning app, working today as a prototype, to a planned 3D web planning panel.
+            From phone scanning, working today as a prototype, to a web panel with early move and layout checks. Truck loading is still planned.
           </p>
         </div>
 
@@ -201,9 +201,9 @@
           <!-- Step 1 -->
           <div class="pipeline-step is-built">
             <svg class="icon step-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M12 7l4 2.3v4.6L12 16l-4-2.1V9.3z"/><path d="M8 9.3l4 2.2 4-2.2M12 11.5V16"/></svg>
-            <h3 class="step-title" data-i18n="step1_title">1. 3D LiDAR Scanning</h3>
+            <h3 class="step-title" data-i18n="step1_title">1. 3D Room Scanning</h3>
             <p class="step-desc" data-i18n="step1_desc">
-              Rooms, doors, corridors and stairs are captured with iPhone LiDAR. Areas that can't be scanned are added by hand from a floor plan.
+              Rooms, doors and corridors are captured with iPhone LiDAR or an ARCore Android phone. Areas that can't be scanned are measured and added by hand.
             </p>
             <div>
               <span class="step-status is-proto"><span class="status-dot" aria-hidden="true"></span><span data-i18n="step1_tag">Working prototype</span></span>
@@ -211,14 +211,14 @@
           </div>
 
           <!-- Step 2 -->
-          <div class="pipeline-step">
+          <div class="pipeline-step is-early">
             <svg class="icon step-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 19h4M18 19h4"/><path d="M6 19V7"/><path d="M6 7a12 12 0 0 1 12 12"/></svg>
             <h3 class="step-title" data-i18n="step2_title">2. Bottleneck &amp; Motion Feasibility</h3>
             <p class="step-desc" data-i18n="step2_desc">
-              Based on the classic Piano Mover's Problem, which asks whether a rigid object can be moved through a tight space: clearance, tilt and rotation will be calculated for every narrow passage along the route.
+              Based on the classic Piano Mover's Problem, which asks whether a rigid object can be moved through a tight space. Today each item is tried upright and on its side at every door and corridor turn; stairs, elevators and tilting will follow.
             </p>
             <div>
-              <span class="step-status is-planned"><span class="status-dot" aria-hidden="true"></span><span data-i18n="step2_tag">Planned</span></span>
+              <span class="step-status is-early"><span class="status-dot" aria-hidden="true"></span><span data-i18n="step2_tag">Early prototype</span></span>
             </div>
           </div>
 
@@ -235,14 +235,14 @@
           </div>
 
           <!-- Step 4 -->
-          <div class="pipeline-step">
+          <div class="pipeline-step is-early">
             <svg class="icon step-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="1.5"/><path d="M6 15h7v3H6zM15 6h3v6h-3z"/></svg>
             <h3 class="step-title" data-i18n="step4_title">4. Verified Interior Design</h3>
             <p class="step-desc" data-i18n="step4_desc">
-              Rooms in the new home will be arranged by interior guidelines: clearances, conversation zones and plumbing constraints.
+              Items are placed in the new home's rooms and checked live for overlaps, blocked doors and tight walkways. Layout suggestions and plumbing constraints will follow.
             </p>
             <div>
-              <span class="step-status is-planned"><span class="status-dot" aria-hidden="true"></span><span data-i18n="step4_tag">Planned</span></span>
+              <span class="step-status is-early"><span class="status-dot" aria-hidden="true"></span><span data-i18n="step4_tag">Early prototype</span></span>
             </div>
           </div>
         </div>
@@ -391,19 +391,19 @@
                 <td data-label="Solution"><strong>Apple RoomPlan & magicplan</strong></td>
                 <td data-label="Strength">LiDAR room scanning and floor plan generation</td>
                 <td data-label="Limitation">No passage feasibility or motion planning</td>
-                <td data-label="How Movewise Differs" class="table-highlight"><svg class="icon check-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Designed to connect the scan directly to physical motion analysis</td>
+                <td data-label="How Movewise Differs" class="table-highlight"><svg class="icon check-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Feeds the scan straight into door and corridor checks</td>
               </tr>
               <tr>
                 <td data-label="Solution"><strong>IKEA Kreativ & Planner 5D</strong></td>
                 <td data-label="Strength">Furniture visualization and automatic layout</td>
                 <td data-label="Limitation">Never checks how items will reach the room or pass through doors</td>
-                <td data-label="How Movewise Differs" class="table-highlight"><svg class="icon check-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Will check layouts against door, corridor and staircase constraints</td>
+                <td data-label="How Movewise Differs" class="table-highlight"><svg class="icon check-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Checks whether each item can reach its room through the doors and corridors; stairs are next</td>
               </tr>
               <tr>
                 <td data-label="Solution"><strong>Smart Moving & ItemFits</strong></td>
                 <td data-label="Strength">Single-item fit and rotation checks for doors and elevators</td>
                 <td data-label="Limitation">Dimensions entered by hand; no multi-item or route planning</td>
-                <td data-label="How Movewise Differs" class="table-highlight"><svg class="icon check-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Aims to solve chained bottlenecks across the whole home, plus item ordering</td>
+                <td data-label="How Movewise Differs" class="table-highlight"><svg class="icon check-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Takes sizes from the scan, checks every doorway on the route and orders the items going in</td>
               </tr>
               <tr>
                 <td data-label="Solution"><strong>Yembo (AI Video)</strong></td>
@@ -598,7 +598,7 @@
         <div class="route-close">
           <p class="route-end">
             <span class="route-end-node" aria-hidden="true"></span>
-            <span><strong>Where the route stands:</strong> stage 1, LiDAR scanning, works as a prototype. Next stop: the Requirements &amp; Analysis Report.</span>
+            <span><strong>Where the route stands:</strong> stage 1, room scanning, works as a prototype; stages 2 and 4 are early prototypes. Next stop: the Requirements &amp; Analysis Report.</span>
           </p>
           <div class="route-actions">
             <a href="assets/docs/Movewise_Demo_Presentation.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
@@ -651,7 +651,7 @@
   </footer>
 
   <!-- Scripts -->
-  <script src="assets/js/main.js?v=21"></script>
+  <script src="assets/js/main.js?v=22"></script>
   <script src="assets/js/motion.js?v=17"></script>
 </body>
 </html>

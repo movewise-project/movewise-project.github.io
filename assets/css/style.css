@@ -730,12 +730,18 @@ h1, h2, h3, h4 {
   box-shadow: 0 0 0 4px var(--verified-tint);
 }
 
+/* stages 2 and 4 are early prototypes: half-filled, like a deliverable in progress */
+.pipeline-track.is-visible .track-node:nth-of-type(2),
+.pipeline-track.is-visible .track-node:nth-of-type(4) {
+  border-color: var(--accent);
+  background: linear-gradient(90deg, var(--accent) 50%, var(--paper) 50%);
+}
+
 .pipeline-track.is-visible .track-node:nth-of-type(1) { transition-delay: 0.2s; }
 .pipeline-track.is-visible .track-node:nth-of-type(2) { transition-delay: 0.75s; }
 .pipeline-track.is-visible .track-node:nth-of-type(3) { transition-delay: 1.3s; }
 .pipeline-track.is-visible .track-node:nth-of-type(4) {
   transition-delay: 1.85s;
-  border-color: var(--accent);
 }
 
 .track-pulse { display: none; }
@@ -802,6 +808,8 @@ h1, h2, h3, h4 {
 
 .step-status.is-proto { color: var(--verified); }
 .step-status.is-proto .status-dot { background: currentColor; }
+.step-status.is-early { color: var(--accent-ink); }
+.step-status.is-early .status-dot { background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
 .step-status.is-planned { color: var(--text-muted); }
 
 /* Interactive Simulator Section */
@@ -1794,7 +1802,12 @@ h1, h2, h3, h4 {
   border: 1px solid var(--ink);
   box-shadow: var(--shadow-md);
 }
-.pipeline-step.is-built .step-icon { color: var(--ink); }
+.pipeline-step.is-early {
+  background: var(--sheet);
+  border: 1px solid var(--rule-strong);
+}
+.pipeline-step.is-built .step-icon,
+.pipeline-step.is-early .step-icon { color: var(--ink); }
 .pipeline-step:hover { transform: translateY(-3px); }
 
 /* a leader line from each stage's node down to its sheet */
@@ -1813,6 +1826,7 @@ h1, h2, h3, h4 {
   z-index: 0;
 }
 .pipeline-grid > .pipeline-step.is-built::before { border-left: 2px solid var(--verified); border-left-style: solid; }
+.pipeline-grid > .pipeline-step.is-early::before { border-left: 1px solid var(--accent); }
 .pipeline-grid > .pipeline-step:hover::before { height: calc(2.75rem + 3px); top: calc(-2.75rem - 4px); }
 
 /* who it's for: a ruled schedule, not a second card grid */
@@ -2104,4 +2118,9 @@ p, li { text-wrap: pretty; }
 
 @media (max-width: 768px) {
   .demo-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* the track is hidden here, so its leader lines would only cross the card above */
+@media (max-width: 1024px) {
+  .pipeline-grid > .pipeline-step::before { display: none; }
 }
