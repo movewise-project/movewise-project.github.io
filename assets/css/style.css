@@ -353,7 +353,7 @@ button, input, select, textarea {
   cursor: pointer;
 }
 
-.nav-pdf { display: none; }
+.nav-demo { display: none; }
 
 /* Buttons */
 .btn {
@@ -1603,12 +1603,7 @@ h1, h2, h3, h4 {
   }
 }
 
-/* compact nav PDF button, then collapse the menu before links get cramped */
-@media (max-width: 1240px) {
-  #nav-proposal-btn span { display: none; }
-  #nav-proposal-btn { padding: 0.5rem 0.6rem; }
-}
-
+/* collapse the menu before links get cramped */
 @media (max-width: 1180px) {
   .nav-links {
     display: none;
@@ -1722,10 +1717,10 @@ h1, h2, h3, h4 {
   .team-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-  #nav-proposal-btn {
+  #nav-demo-btn {
     display: none;
   }
-  .nav-pdf { display: list-item; }
+  .nav-demo { display: list-item; }
   .js .reveal-left,
   .js .reveal-right {
     translate: 0 32px;
@@ -2066,3 +2061,47 @@ p, li { text-wrap: pretty; }
 .sim-stop-node { grid-row: auto; margin: 0 0 0.45rem; }
 .sim-route::before { left: 6px; right: calc(50% - 6px); }
 .sim-stop { align-items: start; align-content: start; }
+
+/* Demo: two recordings side by side, slides underneath */
+.demo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+}
+.demo-item { margin: 0; }
+.demo-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: var(--ink);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-md);
+}
+.demo-video:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.demo-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 1.2rem;
+  margin: 1.1rem 0 0.4rem;
+}
+.demo-time { font-family: var(--font-mono); font-size: 0.85rem; font-weight: 500; color: var(--ink-2); }
+.demo-desc { color: var(--ink-2); font-size: 0.95rem; line-height: 1.6; max-width: 60ch; }
+.demo-slides {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule-strong);
+}
+.demo-slides p { color: var(--ink-2); max-width: 62ch; }
+.demo-slides strong { color: var(--ink); }
+
+@media (max-width: 768px) {
+  .demo-grid { grid-template-columns: minmax(0, 1fr); }
+}

@@ -24,7 +24,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="assets/css/style.css?v=21">
+  <link rel="stylesheet" href="assets/css/style.css?v=22">
 
   <!-- Flag JS early so intro/reveal states apply before first paint; safety net if scripts fail -->
   <script>
@@ -59,16 +59,16 @@
           <li><a href="#comparison" class="nav-link" data-i18n="nav_features">Comparison</a></li>
           <li><a href="#team" class="nav-link" data-i18n="nav_team">Team &amp; CS491</a></li>
           <li><a href="#documents" class="nav-link" data-i18n="nav_docs">Documents</a></li>
-          <li class="nav-pdf"><a href="assets/docs/Movewise_Proposal.pdf" target="_blank" rel="noopener noreferrer" class="nav-link"><span data-i18n="btn_proposal">Proposal (PDF)</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+          <li class="nav-demo"><a href="#demo" class="nav-link" data-i18n="nav_demo">Watch the Demo</a></li>
         </ul>
       </nav>
 
       <div class="nav-actions">
-        <!-- Proposal PDF Direct CTA -->
-        <a href="assets/docs/Movewise_Proposal.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" id="nav-proposal-btn" aria-label="Proposal (PDF), opens in a new tab" title="Proposal (PDF)">
-          <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
-          <span data-i18n="btn_proposal">Proposal (PDF)</span>
-        <span class="sr-only"> (opens in a new tab)</span></a>
+        <!-- Demo CTA; every PDF lives under Documents -->
+        <a href="#demo" class="btn btn-secondary btn-sm" id="nav-demo-btn">
+          <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 4.5l12 7.5-12 7.5z"/></svg>
+          <span data-i18n="nav_demo">Watch the Demo</span>
+        </a>
 
         <!-- Mobile Toggle Button -->
         <button type="button" class="mobile-toggle-btn" id="mobile-toggle-btn" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav-links">
@@ -96,6 +96,10 @@
             <a href="#pipeline" class="btn btn-primary" id="hero-explore-btn">
               <span data-i18n="hero_btn_explore">See How It Works</span>
               <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="#demo" class="btn btn-secondary">
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 4.5l12 7.5-12 7.5z"/></svg>
+              <span data-i18n="nav_demo">Watch the Demo</span>
             </a>
           </div>
         </div>
@@ -241,6 +245,50 @@
               <span class="step-status is-planned"><span class="status-dot" aria-hidden="true"></span><span data-i18n="step4_tag">Planned</span></span>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Demo Section: two recordings and the slides -->
+    <section class="section" id="demo">
+      <div class="container">
+        <div class="section-head is-left">
+          <h2 class="section-title">See the Prototype Run</h2>
+          <p class="section-desc">
+            Two recordings from the CS491 demo, captioned in English and without sound. The apps' own screens are in Turkish.
+          </p>
+        </div>
+
+        <div class="demo-grid">
+          <figure class="demo-item">
+            <video class="demo-video" controls playsinline preload="none" width="1920" height="1080" poster="assets/images/demo-scan-poster.jpg" aria-label="Demo recording: scanning a room with the Android app">
+              <source src="assets/video/movewise-scan-demo.mp4" type="video/mp4">
+              <a href="assets/video/movewise-scan-demo.mp4">Download the scan demo (MP4)</a>
+            </video>
+            <figcaption>
+              <h3 class="demo-title">From phone scan to 3D room <span class="demo-time">1:31</span></h3>
+              <p class="demo-desc">A real dorm room is scanned with the Android app, sent over Wi-Fi to a laptop and rebuilt as a 3D model with a measured inventory. Scanning and processing are sped up where marked.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="demo-item">
+            <video class="demo-video" controls playsinline preload="none" width="1600" height="900" poster="assets/images/demo-panel-poster.jpg" aria-label="Demo recording: a tour of the web panel">
+              <source src="assets/video/movewise-web-panel.mp4" type="video/mp4">
+              <a href="assets/video/movewise-web-panel.mp4">Download the web panel demo (MP4)</a>
+            </video>
+            <figcaption>
+              <h3 class="demo-title">A tour of the web panel <span class="demo-time">2:00</span></h3>
+              <p class="demo-desc">The scanned room, then two sample homes: each item's way out of the old one, its place in the new one and the order items go in. These checks are an early prototype.</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="demo-slides">
+          <p><strong>Demo presentation.</strong> 28 slides on the problem, the scanning pipeline, the algorithms and the plan for CS492.</p>
+          <a href="assets/docs/Movewise_Demo_Presentation.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span>Open the slides (PDF)</span><span class="sr-only"> (opens in a new tab)</span>
+          </a>
         </div>
       </div>
     </section>
@@ -553,9 +601,9 @@
             <span><strong>Where the route stands:</strong> stage 1, LiDAR scanning, works as a prototype. Next stop: the Requirements &amp; Analysis Report.</span>
           </p>
           <div class="route-actions">
-            <a href="assets/docs/Movewise_Proposal.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            <a href="assets/docs/Movewise_Demo_Presentation.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
               <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7z"/><path d="M14 3v4h4M9 13h6M9 17h4"/></svg>
-              <span>Read the proposal (PDF)</span><span class="sr-only"> (opens in a new tab)</span>
+              <span>See the demo slides (PDF)</span><span class="sr-only"> (opens in a new tab)</span>
             </a>
             <a href="mailto:ege.yakar@ug.bilkent.edu.tr?cc=husnu.arkca@ug.bilkent.edu.tr,aral.muftuoglu@ug.bilkent.edu.tr,emre.aslan@ug.bilkent.edu.tr,mehmet.dizdar@ug.bilkent.edu.tr&amp;subject=Movewise" class="btn btn-secondary">
               <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 7l9 6 9-6"/></svg>
@@ -586,6 +634,8 @@
           <h3 data-i18n="footer_academic">Academic Links</h3>
           <ul class="footer-links">
             <li><a href="assets/docs/Movewise_Proposal.pdf" target="_blank" rel="noopener noreferrer">Proposal (PDF)<span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="assets/docs/Movewise_Project_Specification.pdf" target="_blank" rel="noopener noreferrer">Specification (PDF)<span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="assets/docs/Movewise_Demo_Presentation.pdf" target="_blank" rel="noopener noreferrer">Demo slides (PDF)<span class="sr-only"> (opens in a new tab)</span></a></li>
             <li><a href="https://www.cs.bilkent.edu.tr" target="_blank" rel="noopener noreferrer">Bilkent CS<span class="sr-only"> (opens in a new tab)</span></a></li>
             <li><a href="https://github.com/movewise-project/movewise-project.github.io" target="_blank" rel="noopener noreferrer">GitHub Repository<span class="sr-only"> (opens in a new tab)</span></a></li>
           </ul>
@@ -601,7 +651,7 @@
   </footer>
 
   <!-- Scripts -->
-  <script src="assets/js/main.js?v=20"></script>
-  <script src="assets/js/motion.js?v=16"></script>
+  <script src="assets/js/main.js?v=21"></script>
+  <script src="assets/js/motion.js?v=17"></script>
 </body>
 </html>

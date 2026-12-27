@@ -68,6 +68,7 @@
       ['.target-grid', '.target-card'],
       ['.team-grid', '.team-card'],
       ['.docs-grid', '.doc-card'],
+      ['.demo-grid', '.demo-item'],
       ['.sim-stats-grid', '.sim-stat-box'],
     ];
     groups.forEach(([parentSel, childSel]) => {
@@ -111,7 +112,7 @@
   /* ---------------- Nav: scroll-spy + progress bar ---------------- */
   function initNav() {
     const bar = document.getElementById('scroll-progress');
-    // only in-page anchors take part in scroll-spy (the menu also holds the PDF link)
+    // only in-page anchors take part in scroll-spy
     const links = [...document.querySelectorAll('.nav-link[href^="#"]')];
     const sections = links
       .map((a) => document.querySelector(a.getAttribute('href')))
@@ -202,7 +203,7 @@
   /* ---------------- Magnetic buttons ---------------- */
   function initMagnetic() {
     if (!finePointer || reduceMotion) return;
-    document.querySelectorAll('.hero-cta .btn, #nav-proposal-btn, #academic-download-btn').forEach((btn) => {
+    document.querySelectorAll('.hero-cta .btn, #nav-demo-btn, #academic-download-btn').forEach((btn) => {
       btn.addEventListener('pointermove', (e) => {
         const r = btn.getBoundingClientRect();
         const dx = (e.clientX - (r.left + r.width / 2)) * 0.22;
