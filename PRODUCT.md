@@ -39,7 +39,7 @@ Existing tools each cover one part of the move. RoomPlan and magicplan scan room
 
 ## Capabilities and Constraints
 
-- **Maturity: early prototype.** Confirmed 2026-11-09: stage 1 (iPhone LiDAR scanning) works as a prototype; stages 2–4 (passage feasibility, truck loading order, interior layout) are planned, not built. Copy must not describe stages 2–4 as working.
+- **Maturity: early prototype.** Confirmed 2026-12-28: stage 1 (room scanning, iPhone LiDAR and Android ARCore) works as a prototype; stage 2 (door and corridor checks, item poses, entry order) and stage 4 (placing items with live checks) are early prototypes in the web panel. Not built, so keep in the future: stairs, elevators, tilting, layout suggestions, fixed utilities, and all of stage 3 (truck loading).
 - The site's Passage & Fit Simulator is an illustrative demo with sample dimensions and fixed thresholds, not the real algorithm.
 - **Undecided:** individual team roles and deliverable due dates. Do not show either until the team provides them.
 - Terms used consistently: "passage feasibility", "bottleneck", "Piano Mover's Problem", "reverse unloading order (LIFO)", "verified layout".

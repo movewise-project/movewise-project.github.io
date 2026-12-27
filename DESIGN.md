@@ -284,16 +284,16 @@ An Ink pill with Paper text, hidden above the viewport until focused.
 
 ### Navigation
 - **Style:** sticky header on blurred paper (72% → 94% once scrolled, plus a bottom Rule), 4.5rem tall, shrinking to 4rem. Logo plus Archivo wordmark and an outlined CS491 pill.
-- **Links:** five section links (How It Works, Fit Simulator, Comparison, Team & CS491, Documents) plus the Proposal button. Ink 2, 0.92rem/500. Hover and the active section turn Ink, and a solid orange underline draws in from the left.
-- **Mobile:** under 1180px a 44px bordered toggle opens a full-width solid Paper dropdown; the icon switches to a cross, Escape or a tap outside closes it (Escape returns focus), menu links are 47px tall and the page behind is scroll-locked. Under 768px the proposal PDF link moves into the menu.
+- **Links:** five section links (How It Works, Fit Simulator, Comparison, Team & CS491, Documents) plus the Watch the Demo button. Ink 2, 0.92rem/500. Hover and the active section turn Ink, and a solid orange underline draws in from the left.
+- **Mobile:** under 1180px a 44px bordered toggle opens a full-width solid Paper dropdown; the icon switches to a cross, Escape or a tap outside closes it (Escape returns focus), menu links are 47px tall and the page behind is scroll-locked. Under 768px the demo link moves into the menu.
 
 ### Stage Status
-- **Style:** uppercase Label type led by a status dot. **Working prototype:** Verified Green with a filled dot. **Planned:** Ink 3 with a hollow dot.
+- **Style:** uppercase Label type led by a status dot. **Working prototype:** Verified Green with a filled dot. **Early prototype:** Orange Ink with a half-filled dot. **Planned:** Ink 3 with a hollow dot.
 
 ### Pipeline Track (signature)
-A dashed Strong Rule line above the four pipeline steps that draws in from the left when it scrolls into view. Its nodes sit exactly over each column's centre and report maturity honestly: node 1 is a filled green node with a tint ring (working prototype); nodes 2 and 3 are hollow Ink 3; node 4 is hollow with an orange ring, the destination. A leader line drops from each node to its stage: solid green for the built stage, dashed for planned ones.
+A dashed Strong Rule line above the four pipeline steps that draws in from the left when it scrolls into view. Its nodes sit exactly over each column's centre and report maturity honestly: node 1 is a filled green node with a tint ring (working prototype); nodes 2 and 4 are half-filled orange (early prototypes); node 3 is hollow Ink 3 (planned). A leader line drops from each node to its stage: solid green for the built stage, solid orange for early prototypes, dashed for planned ones.
 
-The stages themselves follow the drafting convention for future work: the built stage is an inked Sheet (1px Ink border, Lift); planned stages are transparent with a dashed Strong Rule border and Ink 3 icons, and their copy is in the future tense. Any new process or timeline reuses this language.
+The stages themselves follow the drafting convention for future work: the built stage is an inked Sheet (1px Ink border, Lift); early prototypes are a Sheet with a Strong Rule border and no Lift; planned stages are transparent with a dashed Strong Rule border and Ink 3 icons, and their copy is in the future tense. Any new process or timeline reuses this language.
 
 ### Who It's For (stakeholder schedule)
 A ruled schedule, not a card grid: an Ink rule on top, then one row per stakeholder (icon, Archivo title, Ink pain point, Ink 2 value in "would…" tense) separated by hairlines. It collapses to icon + stacked text under 768px.
@@ -324,7 +324,7 @@ A Sheet-wrapped table with Deep Paper uppercase headers. Its section head is lef
 - **Do** use the expo-out curve (`cubic-bezier(0.16, 1, 0.3, 1)`) and keep every animation calm under `prefers-reduced-motion`.
 - **Do** use the shared thin-line SVG icon set (`.icon`, 1.75 stroke) for every icon.
 - **Do** show the numbers a verdict rests on, and keep any drawing on the same scale as the verdict.
-- **Do** state maturity where a capability is described: Working prototype or Planned; write planned capabilities in the future tense everywhere on the page.
+- **Do** state maturity where a capability is described: Working prototype, Early prototype or Planned; write planned capabilities in the future tense everywhere on the page.
 
 ### Don't:
 - **Don't** bring back the dark night field, blue or violet accents, or neon glows.
