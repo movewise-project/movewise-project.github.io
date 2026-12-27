@@ -87,7 +87,7 @@ const TRANSLATIONS = {
     nav_target: "Kimin İçin?",
     nav_team: "Ekip & CS491",
     nav_docs: "Dokümanlar",
-    btn_proposal: "Proje Teklifi (PDF)",
+    nav_demo: "Demoyu İzle",
     
     // Hero
     hero_badge: "Bilkent Üniversitesi • CS491 Kıdemli Tasarım Projesi",
@@ -197,7 +197,7 @@ const TRANSLATIONS = {
     nav_target: "Who It's For",
     nav_team: "Team & CS491",
     nav_docs: "Documents",
-    btn_proposal: "Proposal (PDF)",
+    nav_demo: "Watch the Demo",
 
     // Hero
     hero_badge: "Bilkent CS491 Senior Design Project",
@@ -742,7 +742,9 @@ function initMobileMenu() {
       link.addEventListener('click', () => setOpen(false));
     });
     document.addEventListener('click', (e) => {
-      if (navLinks.classList.contains('open') && !navLinks.contains(e.target) && !toggleBtn.contains(e.target)) {
+      // composedPath: the button swaps its icon on click, so e.target may already be detached
+      const path = e.composedPath();
+      if (navLinks.classList.contains('open') && !path.includes(navLinks) && !path.includes(toggleBtn)) {
         setOpen(false);
       }
     });

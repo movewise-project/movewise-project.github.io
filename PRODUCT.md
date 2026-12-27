@@ -54,6 +54,7 @@ Existing tools each cover one part of the move. RoomPlan and magicplan scan room
 ## Evidence on Hand
 
 - Project proposal PDF: `assets/docs/Movewise_Proposal.pdf`.
+- CS491 demo: slides in `assets/docs/Movewise_Demo_Presentation.pdf`, recordings in `assets/video/`.
 - Hero concept image: `assets/images/hero-concept.jpg`.
 - Comparison with existing solutions (in `index.html`).
 - **Absent, so do not fabricate:** testimonials, customer or partner names, user counts, benchmark or accuracy figures, pricing, and launch or availability dates.
